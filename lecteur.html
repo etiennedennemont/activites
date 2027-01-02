@@ -33,8 +33,8 @@ var VIDEOS={
 "UV2E89VbBiQ": "Le parallélogramme : les propriétés",
 "h0urYAnMUNI": "Calculer une moyenne",
 "5zR0yzhd0vA": "Probabilités : maîtriser le vocabulaire",
-"_TcFaeFb6sI": "Calculer un pourcentage",
 "g6O2B_5TuCc": "Compléter un tableau de proportionnalité",
+"_TcFaeFb6sI": "Calculer un pourcentage",
 "a2BEKmHhKkk": "Exprimer en fonction de x",
 "32TuApoDZhs": "Premiers pas avec Scratch",
 "Qp-ya0XEPX4": "Le test de reconnaissance de l'eau",
@@ -50,21 +50,33 @@ var VIDEOS={
 "8v45PFoXnng": "Dipôles en série et en dérivation",
 "C9_I1_P2B04": "Les sources de lumière",
 "oLuj9-tFvCQ": "La propagation de la lumière",
-"18VXk80u83Y": "Byzance et l'empire carolingien",
+"yPKfraVmYpw": "Byzance et l'Europe carolingienne",
+"yMGaRBCCSHw": "Charlemagne",
+"wgSEssq_Olg": "De la naissance de l'islam à l'apogée de son empire",
 "Du4ZMoLhLuc": "De la naissance de l'islam à la prise de Bagdad",
-"AT0KFgeFS7A": "L'ordre seigneurial",
-"8jBvNzYBXSM": "L'émergence d'une nouvelle société urbaine",
-"Vfa7nWMoC1s": "L'affirmation du pouvoir royal",
-"Pv4rJOiE_7Q": "La Méditerranée au temps de Charles Quint et de Soliman",
+"0GaD53CP5fM": "Les campagnes et les villes au Moyen Âge",
+"ZhDWbT5YTR4": "Vivre dans une seigneurie au Moyen Âge",
+"ETcHYFba9NY": "L'explosion des villes au Moyen Âge",
+"-FdMTfLOZ4k": "Des Capétiens aux Valois",
+"acbSoMFeDA4": "Charles Quint contre Soliman le Magnifique",
+"ktqyqzWVKqQ": "Christophe Colomb",
+"d2fnJLVM14E": "Gutenberg, l'homme qui a libéré le savoir",
+"_sfRIiQC7zQ": "Léonard de Vinci",
 "VkhH_n47dA8": "Pensée humaniste, réformes et conflits religieux",
+"r5DhbXN1w9Q": "Louis XIV, le Roi-Soleil",
+"OYqNZYLr1PY": "Henri IV, le roi qui a sauvé la France",
 "n52RrccBGa4": "Du prince de la Renaissance au roi absolu",
+"NNGDj9IeAuI": "HOME",
+"3ddjoOeb7rg": "Lagos tente de s'adapter à sa démographie galopante",
 "RBGMyKU31pQ": "La croissance démographique et ses effets",
+"4sypthTxzm4": "Inde : le grand fossé des inégalités",
 "c6xtzogYBl0": "Richesse et pauvreté dans le monde",
 "Z0VdUvAYjbQ": "L'énergie et l'eau : des ressources à ménager",
 "4tOqaoer2TI": "Comment nourrir une humanité en croissance ?",
 "BU7sSRTdnMM": "Le changement climatique et ses effets",
+"MDwEjOHuYQA": "Sites Seveso : une inquiétude persistante",
+"gadrlvAbIow": "Le système d'alerte des populations",
 "oM7SRcj_Utg": "Qu'est-ce qu'un risque majeur ?",
-"r3y2CuNKI2U": "Prévenir et s'adapter aux risques",
 "rLO9jKfuZfA": "Ne pas confondre climat et météo",
 "ffVtP_J5qcM": "L'exploitation des ressources naturelles",
 "TD6JEqLBHR4": "Aléas, enjeux et risques : quelles différences ?",
@@ -99,10 +111,10 @@ var VIDEOS={
 "C3RhyHHWWCE": "El Día de Muertos en México",
 "DKrnx2h30kE": "Vitesse, distance et temps"
 };
-(function(){var id=new URLSearchParams(location.search).get("v"),t=Object.prototype.hasOwnProperty.call(VIDEOS,id)?VIDEOS[id]:null,YT="https://www.youtube-nocookie.com";
+(function(){var q=new URLSearchParams(location.search),id=q.get("v"),a=/^\d{1,5}$/.test(q.get("a"))?q.get("a"):"",b=/^\d{1,5}$/.test(q.get("b"))?q.get("b"):"",t=Object.prototype.hasOwnProperty.call(VIDEOS,id)?VIDEOS[id]:null,YT="https://www.youtube-nocookie.com";
  if(!t){var p=document.createElement("p");p.textContent="Cette vidéo ne fait pas partie des activités.";document.body.appendChild(p);return;}
  document.title=t;var f=document.createElement("iframe");f.title=t;f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";
- f.src=YT+"/embed/"+id+"?autoplay=1&rel=0&hl=fr&cc_lang_pref=fr&playsinline=1&enablejsapi=1&origin="+encodeURIComponent(location.origin);document.body.appendChild(f);
+ f.src=YT+"/embed/"+id+"?autoplay=1&rel=0&hl=fr&cc_lang_pref=fr&playsinline=1&enablejsapi=1"+(a?"&start="+a:"")+(b?"&end="+b:"")+"&origin="+encodeURIComponent(location.origin);document.body.appendChild(f);
  addEventListener("message",function(e){if(e.source===parent&&e.data==="pause")f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}',YT);});
 })();
 </script>
